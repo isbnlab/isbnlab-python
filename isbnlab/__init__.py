@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 # Define package exports
 __all__ = [
@@ -39,6 +39,7 @@ __all__ = [
     "Author",
     "AuthorPhoto",
     "Book",
+    "BookBatchRequest",
     "BookCover",
     "BookEditions",
     "Category",
@@ -86,6 +87,7 @@ from isbnlab.plan import upgrade_url as upgrade_url
 from isbnlab.models.author import Author as Author
 from isbnlab.models.author_photo import AuthorPhoto as AuthorPhoto
 from isbnlab.models.book import Book as Book
+from isbnlab.models.book_batch_request import BookBatchRequest as BookBatchRequest
 from isbnlab.models.book_cover import BookCover as BookCover
 from isbnlab.models.book_editions import BookEditions as BookEditions
 from isbnlab.models.category import Category as Category

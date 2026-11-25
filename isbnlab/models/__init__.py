@@ -18,6 +18,7 @@
 from isbnlab.models.author import Author
 from isbnlab.models.author_photo import AuthorPhoto
 from isbnlab.models.book import Book
+from isbnlab.models.book_batch_request import BookBatchRequest
 from isbnlab.models.book_cover import BookCover
 from isbnlab.models.book_editions import BookEditions
 from isbnlab.models.category import Category

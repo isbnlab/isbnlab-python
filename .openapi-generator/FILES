@@ -2,6 +2,7 @@ docs/Author.md
 docs/AuthorPhoto.md
 docs/AuthorsApi.md
 docs/Book.md
+docs/BookBatchRequest.md
 docs/BookCover.md
 docs/BookEditions.md
 docs/BooksApi.md
@@ -43,6 +44,7 @@ isbnlab/models/__init__.py
 isbnlab/models/author.py
 isbnlab/models/author_photo.py
 isbnlab/models/book.py
+isbnlab/models/book_batch_request.py
 isbnlab/models/book_cover.py
 isbnlab/models/book_editions.py
 isbnlab/models/category.py

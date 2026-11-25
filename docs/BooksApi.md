@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**get_book_by_isbn**](BooksApi.md#get_book_by_isbn) | **GET** /api/book/isbn/{isbn} | Look up a book by ISBN-10 or ISBN-13.
 [**get_book_cover_by_asin**](BooksApi.md#get_book_cover_by_asin) | **GET** /api/book/cover/asin/{asin} | Get the cover image URLs for a book by ASIN.
 [**get_book_cover_by_isbn**](BooksApi.md#get_book_cover_by_isbn) | **GET** /api/book/cover/isbn/{isbn} | Get the cover image URLs for a book by ISBN.
+[**get_books_by_isbns**](BooksApi.md#get_books_by_isbns) | **POST** /api/batch/book | Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
 [**get_editions_by_asin**](BooksApi.md#get_editions_by_asin) | **GET** /api/editions/asin/{asin} | Get every other edition of a book by ASIN.
 [**get_editions_by_isbn**](BooksApi.md#get_editions_by_isbn) | **GET** /api/editions/isbn/{isbn} | Get every other edition of a book by ISBN.
 [**search_books**](BooksApi.md#search_books) | **GET** /api/search/book/{query} | Search books by title, subtitle, author or ISBN.
@@ -450,6 +451,87 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
+**429** | Too Many Requests |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_books_by_isbns**
+> List[Book] get_books_by_isbns(book_batch_request)
+
+Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+
+### Example
+
+* Bearer Authentication (Token):
+
+```python
+import isbnlab
+from isbnlab.models.book import Book
+from isbnlab.models.book_batch_request import BookBatchRequest
+from isbnlab.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://www.isbnlab.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = isbnlab.Configuration(
+    host = "https://www.isbnlab.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: Token
+configuration = isbnlab.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with isbnlab.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = isbnlab.BooksApi(api_client)
+    book_batch_request = isbnlab.BookBatchRequest() # BookBatchRequest | ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call.
+
+    try:
+        # Look up several books at once by ISBN-10 or ISBN-13 (Standard and above). Each ISBN counts as one call.
+        api_response = api_instance.get_books_by_isbns(book_batch_request)
+        print("The response of BooksApi->get_books_by_isbns:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BooksApi->get_books_by_isbns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **book_batch_request** | [**BookBatchRequest**](BookBatchRequest.md)| ISBN-10s or ISBN-13s. Standard allows 25, Pro 100 and Business 500. Each ISBN counts as one call. | 
+
+### Return type
+
+[**List[Book]**](Book.md)
+
+### Authorization
+
+[Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The books found, in the order asked. |  -  |
+**400** | Bad Request |  -  |
+**401** | Unauthorized |  -  |
+**403** | Forbidden |  -  |
 **429** | Too Many Requests |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

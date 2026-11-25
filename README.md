@@ -45,6 +45,23 @@ with isbnlab.ApiClient(config) as client:
     print(author.bio)
 ```
 
+## Several books at once
+
+`get_books_by_isbns()` looks up several ISBN-10s or ISBN-13s in one request: up to 25 on Standard, 100 on Pro and 500 on Business. Each ISBN counts as one call toward your daily limit.
+
+```python
+found = books.get_books_by_isbns(
+    isbnlab.BookBatchRequest(isbns=["9780765302304", "0-7653-1756-7"])
+)
+
+for book in found:
+    print(book.isbn13, book.title)
+```
+
+The books come back in the order asked, once each, and an ISBN the catalog lacks is left out, so match results by ISBN rather than by position. One invalid ISBN, or more ISBNs than your plan allows, refuses the whole request with a 400; the Free plan gets a 403.
+
+`otherEditions` is empty in a batch unless the request includes it (`include=["otherEditions"]`), which needs Pro or above; `otherEditionsCount` is always set. With it, a large batch of popular books can run to tens of megabytes.
+
 ## Fields that depend on your plan
 
 A book lookup lists the other editions (`other_editions`, `previous_edition`, `next_edition`) on the Pro plan. On the Free and Standard plans those fields are empty, `other_editions_count` still gives the number of other editions, and two response headers name what was left out: `X-Plan-Restricted-Fields` lists the fields and `X-Plan-Upgrade` links to the plans. `isbnlab.restricted_fields()` and `isbnlab.upgrade_url()` read them from a `..._with_http_info()` call:
@@ -98,6 +115,7 @@ except ApiException as e:
 | `BooksApi` | `get_book_by_isbn(isbn)`, `get_book_by_asin(asin)`, `get_book_by_id(id)` | Free |
 | `IsbnApi` | `parse_isbn`, `isbn10_to_isbn13`, `isbn13_to_isbn10`, `isbn_to_ean`, `ean_to_isbn`, `isbn_to_asin`, `asin_to_isbn` | Free |
 | `BooksApi` | `get_book_cover_by_isbn(isbn)`, `get_book_cover_by_asin(asin)` | Standard |
+| `BooksApi` | `get_books_by_isbns(request)`: up to 25 ISBNs on Standard, 100 on Pro, 500 on Business | Standard |
 | `AuthorsApi` | `get_author(id)`, `find_author(search)` | Standard |
 | `PublishersApi` | `get_publisher(id)`, `find_publisher(search)`, `get_publishers_by_prefix(prefix)` | Standard |
 | `SubjectsApi` | `get_subject(id)`, `find_subject(search)` | Standard |

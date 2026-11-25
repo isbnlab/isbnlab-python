@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 import pytest
 
 import isbnlab
@@ -28,6 +30,46 @@ def test_book_by_isbn_sends_bearer_token_and_reads_every_part(respond):
     assert book.series.next_book.title == "Memory of Light"
     assert all(isinstance(e, isbnlab.EditionRef) for e in book.other_editions)
     assert book.isbn_model.isbn10_formatted == "0-7653-0230-6"
+
+
+def test_books_by_isbns_posts_the_isbns_and_returns_the_books_found(respond):
+    client, pool = respond("books-batch.json")
+
+    books = BooksApi(client).get_books_by_isbns(
+        isbnlab.BookBatchRequest(isbns=["9780765302304", "978-0-00-000000-2", "9781234567897"])
+    )
+
+    assert pool.last["method"] == "POST"
+    assert pool.last_path == "/api/batch/book"
+    assert pool.last["headers"]["Authorization"] == "Bearer test-token"
+    assert pool.last["headers"]["Content-Type"] == "application/json"
+    assert json.loads(pool.last["body"]) == {"isbns": ["9780765302304", "978-0-00-000000-2", "9781234567897"]}
+
+    # Misses are left out, so match by ISBN, not by position.
+    assert [b.isbn13 for b in books] == ["9780765302304", "9780000000002"]
+    assert all(isinstance(b, isbnlab.Book) for b in books)
+    assert books[0].other_editions is None
+    assert books[0].other_editions_count == 2
+
+
+def test_books_by_isbns_sends_include(respond):
+    client, pool = respond(body=[])
+
+    books = BooksApi(client).get_books_by_isbns(
+        isbnlab.BookBatchRequest(isbns=["9780765302304"], include=["otherEditions"])
+    )
+
+    assert books == []
+    assert json.loads(pool.last["body"]) == {"isbns": ["9780765302304"], "include": ["otherEditions"]}
+
+
+def test_books_by_isbns_leaves_the_batch_size_to_the_server(respond):
+    # Internal tokens may send more than the public 500.
+    client, pool = respond(body=[])
+
+    BooksApi(client).get_books_by_isbns(isbnlab.BookBatchRequest(isbns=["9780765302304"] * 1000))
+
+    assert len(json.loads(pool.last["body"])["isbns"]) == 1000
 
 
 def test_a_book_with_most_fields_empty_still_loads(respond):
