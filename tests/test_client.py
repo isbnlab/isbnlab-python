@@ -111,6 +111,15 @@ def test_search_sends_paging_parameters(respond):
     assert books and all(isinstance(b, isbnlab.Book) for b in books)
 
 
+def test_search_leaves_a_large_limit_to_the_server(respond):
+    # The API clamps limit to its public maximum; the client must not refuse a larger one.
+    client, pool = respond("book-search.json")
+
+    BooksApi(client).search_books("gathering storm", limit=50)
+
+    assert pool.last_query == "limit=50"
+
+
 def test_cover_and_editions(respond):
     client, pool = respond("book-cover.json")
     cover = BooksApi(client).get_book_cover_by_isbn("9780765302304")

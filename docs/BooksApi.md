@@ -755,7 +755,7 @@ with isbnlab.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = isbnlab.BooksApi(api_client)
     query = 'query_example' # str | Search text
-    limit = 10 # int | Books per page, 1-100. Default 10. (optional) (default to 10)
+    limit = 10 # int | Books per page, 1-10. Default 10. (optional) (default to 10)
     page = 1 # int | Page number, starting at 1. Default 1. (optional) (default to 1)
     max_results = 100 # int | Maximum number of results across all pages. Default 100. (optional) (default to 100)
 
@@ -776,7 +776,7 @@ with isbnlab.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **query** | **str**| Search text | 
- **limit** | **int**| Books per page, 1-100. Default 10. | [optional] [default to 10]
+ **limit** | **int**| Books per page, 1-10. Default 10. | [optional] [default to 10]
  **page** | **int**| Page number, starting at 1. Default 1. | [optional] [default to 1]
  **max_results** | **int**| Maximum number of results across all pages. Default 100. | [optional] [default to 100]
 

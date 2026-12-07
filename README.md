@@ -120,7 +120,7 @@ except ApiException as e:
 | `PublishersApi` | `get_publisher(id)`, `find_publisher(search)`, `get_publishers_by_prefix(prefix)` | Standard |
 | `SubjectsApi` | `get_subject(id)`, `find_subject(search)` | Standard |
 | `GenresApi` | `get_genre(id)`, `find_genre(search)` (name or BISAC code) | Standard |
-| `BooksApi` | `search_books(query, limit=, page=, max_results=)` | Pro |
+| `BooksApi` | `search_books(query, limit=, page=, max_results=)`: up to 10 books a page, as short records (id, ISBNs, work ID, title, authors, covers, link; other fields `None`); get full books with `get_book_by_isbn()` or `get_books_by_isbns()` | Pro |
 | `BooksApi` | `get_editions_by_isbn(isbn)`, `get_editions_by_asin(asin)` | Pro |
 
 Every method also has a `..._with_http_info()` version that returns the status code and headers as well (for example the rate-limit headers).
