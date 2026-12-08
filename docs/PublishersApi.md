@@ -227,7 +227,7 @@ configuration = isbnlab.Configuration(
 with isbnlab.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = isbnlab.PublishersApi(api_client)
-    prefix = 'prefix_example' # str | ISBN registrant prefix, for example 978-0-7653.
+    prefix = 'prefix_example' # str | An ISBN registrant prefix such as 978-0-7653, with or without hyphens, or a whole ISBN.
     page = 1 # int | The collection page number (optional) (default to 1)
 
     try:
@@ -246,7 +246,7 @@ with isbnlab.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **prefix** | **str**| ISBN registrant prefix, for example 978-0-7653. | 
+ **prefix** | **str**| An ISBN registrant prefix such as 978-0-7653, with or without hyphens, or a whole ISBN. | 
  **page** | **int**| The collection page number | [optional] [default to 1]
 
 ### Return type

@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**id** | **int** |  | [optional] [readonly] 
 **bisac_code** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **edition_count** | **int** |  | [optional] 

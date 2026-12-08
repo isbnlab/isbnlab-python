@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**id** | **int** |  | [optional] [readonly] 
 **name** | **str** |  | [optional] 
 **prefix** | **str** |  | [optional] 
 **country** | **str** |  | [optional] 

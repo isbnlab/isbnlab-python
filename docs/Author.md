@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**id** | **int** |  | [optional] [readonly] 
 **name** | **str** |  | [optional] 
 **slug** | **str** |  | [optional] 
 **alternative_names** | **List[str]** |  | [optional] 

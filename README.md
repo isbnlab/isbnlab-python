@@ -117,11 +117,13 @@ except ApiException as e:
 | `BooksApi` | `get_book_cover_by_isbn(isbn)`, `get_book_cover_by_asin(asin)` | Standard |
 | `BooksApi` | `get_books_by_isbns(request)`: up to 25 ISBNs on Standard, 100 on Pro, 500 on Business | Standard |
 | `AuthorsApi` | `get_author(id)`, `find_author(search)` | Standard |
-| `PublishersApi` | `get_publisher(id)`, `find_publisher(search)`, `get_publishers_by_prefix(prefix)` | Standard |
+| `PublishersApi` | `get_publisher(id)`, `find_publisher(search)`, `get_publishers_by_prefix(prefix)`: a registrant prefix with or without hyphens (`978-0-7653`, `97807653`) or a whole ISBN; each publisher's `prefix` is the one matched | Standard |
 | `SubjectsApi` | `get_subject(id)`, `find_subject(search)` | Standard |
 | `GenresApi` | `get_genre(id)`, `find_genre(search)` (name or BISAC code) | Standard |
 | `BooksApi` | `search_books(query, limit=, page=, max_results=)`: up to 10 books a page, as short records (id, ISBNs, work ID, title, authors, covers, link; other fields `None`); get full books with `get_book_by_isbn()` or `get_books_by_isbns()` | Pro |
 | `BooksApi` | `get_editions_by_isbn(isbn)`, `get_editions_by_asin(asin)` | Pro |
+
+The `find_...()` methods return the one best match (the record with the most editions), with its `id`, so it can be followed to the `get_...()` method of the same type.
 
 Every method also has a `..._with_http_info()` version that returns the status code and headers as well (for example the rate-limit headers).
 

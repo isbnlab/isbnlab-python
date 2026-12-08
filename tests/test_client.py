@@ -139,6 +139,7 @@ def test_author_lookup_reads_photos_as_objects(respond):
 
     assert pool.last_path == "/api/author/3705408"
     assert author.name == "Robert Jordan"
+    assert author.id == 3705408
     assert isinstance(author.photos[0], isbnlab.AuthorPhoto)
     assert author.photos[0].width == 330
 
@@ -148,17 +149,23 @@ def test_publisher_subject_and_genre_lookups(respond):
     publishers = PublishersApi(client).get_publishers_by_prefix("978-0-7653")
     assert pool.last_path == "/api/publisher/prefix/978-0-7653"
     assert len(publishers) == 2 and all(isinstance(p, isbnlab.Publisher) for p in publishers)
+    assert publishers[0].id == 151
 
     client, _ = respond("publisher.json")
-    assert isinstance(PublishersApi(client).get_publisher("1"), isbnlab.Publisher)
+    publisher = PublishersApi(client).get_publisher("1")
+    assert isinstance(publisher, isbnlab.Publisher)
+    assert publisher.id == 1 and publisher.prefix == "978-0-04"
 
     client, _ = respond("subject.json")
-    assert isinstance(SubjectsApi(client).get_subject("1"), isbnlab.Subject)
+    subject = SubjectsApi(client).get_subject("1")
+    assert isinstance(subject, isbnlab.Subject)
+    assert subject.id == 2604
 
     client, pool = respond("genre.json")
     genre = GenresApi(client).find_genre("FIC009000")
     assert isinstance(genre, isbnlab.Genre)
     assert genre.bisac_code
+    assert genre.id == 1495
 
 
 def test_isbn_tools(respond):
