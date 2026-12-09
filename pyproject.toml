@@ -41,7 +41,7 @@ Issues = "https://github.com/isbnlab/isbnlab-python/issues"
 packages = ["isbnlab"]
 
 [tool.hatch.build.targets.sdist]
-include = ["isbnlab", "README.md", "LICENSE", "pyproject.toml"]
+include = ["isbnlab", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

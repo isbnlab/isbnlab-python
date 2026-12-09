@@ -149,7 +149,7 @@ def test_publisher_subject_and_genre_lookups(respond):
     publishers = PublishersApi(client).get_publishers_by_prefix("978-0-7653")
     assert pool.last_path == "/api/publisher/prefix/978-0-7653"
     assert len(publishers) == 2 and all(isinstance(p, isbnlab.Publisher) for p in publishers)
-    assert publishers[0].id == 151
+    assert publishers[0].id == 5569 and publishers[0].prefix == "978-0-7653"
 
     client, _ = respond("publisher.json")
     publisher = PublishersApi(client).get_publisher("1")
